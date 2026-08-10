@@ -1,4 +1,7 @@
 
+using LoanApi.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace LoanApi
 {
     public class Program
@@ -12,6 +15,14 @@ namespace LoanApi
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            var connectionString = builder.Configuration
+                .GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException(
+                    "Connection string 'DefaultConnection' was not found.");
+
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(connectionString));
 
             var app = builder.Build();
 
